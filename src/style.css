@@ -1,0 +1,261 @@
+body{
+    font-family: system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-image: url("./picture/live-twin-home.png");
+    background-size: 55% auto;
+    background-position: top;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* 1. Use #container (ID selector) to ensure it targets your div */
+#container {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex; /* This is the magic word that forces them side-by-side */
+    flex-direction: row; /* Ensures they sit left-to-right */
+    overflow-x: hidden; /* Prevents weird horizontal scrolling */
+}
+
+/* 2. Make sure the content stretches to fill the empty space */
+#content {
+   margin-left: 50px; /* Pushes the content past the 50px closed sidebar */
+    
+    flex-grow: 1;
+    padding: 40px; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+
+
+.sidebar{
+    /*background-color:rgba(103, 188, 230, 0.5);*/
+    background-color: rgba(244, 110, 161, 0.7);
+    overflow: hidden; /* Hides text that doesn't fit */
+    white-space: nowrap; /* Stops text from dropping to the next line */
+    box-shadow: 2px 0 5px rgba(255,255,255,0.3);
+    width: 50px;
+    min-height: 100vh;
+    height: 100%;
+    transition: width 0.3s ease;
+    display: flex;
+    flex-direction: column;
+
+    position: fixed; /* Makes it float above the page */
+    left: 0;         /* Pins it to the left edge */
+    z-index: 1000;
+}
+
+.sidebar-item{
+    display: flex;
+    flex-direction: row;
+    gap: 0 20px;
+    font-weight: bold;
+    border: none;
+    background-color: transparent;
+
+    cursor: pointer;          /* Changes the mouse to a hand when hovering */          /* Gives the icons a little breathing room */
+    text-align: left;
+    color: inherit;
+}
+.sidebar button:hover{
+    background-color: rgba(244, 110, 161, 0.3);
+}
+
+
+
+.sidebar-icon {
+    width: 40px;
+    height: 40px;
+    
+    /* --- Add these to fix lines and gaps --- */
+    display: block;        /* Removes the empty text-tail space underneath */
+    border: none;          /* Forces the browser to remove any default image borders */
+    outline: none;         /* Removes the black box that sometimes appears when clicked */
+}
+#sidebar.open{
+    width: 300px;
+}
+.div-header{
+      background-color:rgba(103, 188, 230, 0.3);
+      box-shadow: 2px 0 5px rgba(255,255,255,0.3);
+}
+.div-header nav{
+    text-align: center;
+    
+}
+.div-header button{
+    gap: 20px;
+    width: 100px;
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgba(103, 188, 250, 1);
+    font-weight: 1000;
+    margin: 0 30px;
+    vertical-align: middle;
+}
+
+button:hover {
+ background-color: rgba(103, 188, 250, 0.8);
+}
+
+.menu-content{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 50px;
+}
+ 
+
+.card-menu{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    height: 300px;
+    width: 200px;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    }
+.card-menu ::before{
+    content: "";
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.1); /* Your starting dark tint */
+    transition: background-color 0.3s ease; /* The smooth fade animation */
+    z-index: 1;
+}
+
+.cart-container{
+    width: 50%;
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: justify;
+}
+
+
+.photo-menu{
+    width: 100px;
+    height: 100px;
+}
+
+#itemcard:hover ::before {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+#itemcard > * {
+    position: relative; 
+    z-index: 2; /* Puts any text inside the card ABOVE the dark overlay */
+}
+.home-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-left: 20%;
+}
+.home-conten{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    background-color:rgba(0, 0, 0, 0.5);
+}
+.home-conten img{
+    justify-content: right;
+    width: 600px;
+    height: 350px;
+    margin-left: auto;
+}
+.home-page{
+    display: flex;
+    color: white;
+    gap: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.home-page h2 {
+    font-size: 30px;
+    margin: 0;
+    gap: 0;
+
+}
+
+.home-page button{
+    gap: 20px;
+    width: 100px;
+    height: 30px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgba(103, 188, 250, 1);
+    font-weight: 1000;
+    margin: 0 30px;
+}
+
+.home-page button:hover{
+    background-color: rgba(103, 188, 250, 0.5);
+}
+
+
+.samplecontaner{
+    display: flex;
+    flex-direction: row;
+    gap: 200px;
+   align-items: center;
+   justify-content: center;
+    background-color:rgba(0, 0, 0, 0.5);
+    width: 100%;
+}
+
+.about-content{
+    display: flex;
+    flex-direction: row;
+    margin-left: 20%;
+    width: 100%;
+    height: 100%;
+    background-color:rgba(0, 0, 0, 0.5);
+}
+
+.about-content img{
+    width: 300px;
+    height: 300px;
+   
+}
+
+.diveviltwin {
+
+    display: flex;
+    color: white;
+    align-items: center;
+    flex-direction: column;
+    border: 1px black;
+    text-align: center;
+    margin: 40px;
+    flex: 1;
+}
+
+.divtroublesunny{
+    display: flex;
+    color: white;
+
+    align-items: center;
+    flex-direction: column;
+    border: 1px black;
+    margin: 40px;
+    justify-items: center;
+    flex: 1;
+}
