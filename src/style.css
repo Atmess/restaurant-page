@@ -259,3 +259,17 @@ button:hover {
     justify-items: center;
     flex: 1;
 }
+
+.cart-item-row{
+    display: flex;
+    align-items: flex-end; /* Aligns the text to the bottom of the dots */
+    width: 100%; /* Ensures the row spans the full width of its container */
+    max-width: 400px; /* Optional: Keeps the receipt from getting too wide */
+    margin-bottom: 8px;
+}
+
+.receipt-dots {
+    flex-grow: 1; /* This is the magic! It forces the span to stretch and fill all empty space */
+    border-bottom: 2px dotted #888; /* Creates the dotted line */
+    margin: 0 10px 4px 10px; /* Adds breathing room between the text and the dots */
+}

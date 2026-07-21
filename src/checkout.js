@@ -2,7 +2,6 @@ import { costumers } from "./costumer.js";
 import eviltwin from "./picture/cover evil twin.jpg"
 import troublesunny from "./picture/cover troble sunny.jpg"
 
-
 export function loadcart(){
    const divconten = document.getElementById('content');
             console.log("checkout")
@@ -27,7 +26,6 @@ export function loadcart(){
 
    }else {
     const orderlist = document.createElement('div');
-   
     orderlist.classList.add('orderlist');
    
     if(orderlist ===''){
@@ -56,7 +54,20 @@ const groupitem = costumers.cart.reduce((acc , item )=>{
     Object.values(groupitem).forEach(item => {
         const itemrow = document.createElement('div');
         itemrow.classList.add('cart-item-row');
-        itemrow.textContent = `${item.quantity}x${item.name} ........................ $${item.totalprice.toFixed(2)}`;
+        itemrow.innerHTML='';
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent =`${item.quantity}x${item.name}`
+        const reddot = document.createElement('span');
+        reddot.className ='receipt-dots';
+        const pricespan = document.createElement('span');
+        pricespan.textContent = `$${item.totalprice.toFixed(2)}`
+
+        itemrow.appendChild(nameSpan);
+        itemrow.appendChild(reddot);
+        itemrow.appendChild(pricespan);
+
+
+        //itemrow.textContent = `${item.quantity}x${item.name} ........................ $${item.totalprice.toFixed(2)}`;
         orderlist.appendChild(itemrow);
     });
     cartcontainer.appendChild(orderlist);
